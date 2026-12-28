@@ -1,31 +1,31 @@
 # WeatherAlert-Notifier
 
-Este proyecto utiliza la API de OpenWeatherMap para monitorear las condiciones meteorológicas locales y enviar alertas a través de Twilio cuando se detecta un clima adverso, como tormentas, lluvias intensas o nieve.
+Script de Python que consulta las próximas 12 horas con OpenWeather One Call y envía una alerta por WhatsApp mediante Twilio cuando detecta lluvia, nieve o tormentas.
 
-## Funcionalidades
+## Instalación
 
-- Consulta las condiciones meteorológicas locales utilizando la API de OpenWeatherMap.
-- Detecta condiciones meteorológicas adversas, como tormentas, lluvias intensas o nieve.
-- Envía alertas a través de mensajes de WhatsApp utilizando Twilio.
-- Personaliza la configuración de alertas según tus preferencias.
+Requiere Python 3, una clave con acceso a One Call API 3.0 y una cuenta de Twilio con WhatsApp habilitado. Consulta las condiciones y posibles costes de ambos servicios.
 
-## Uso
-
-1. Clona este repositorio en tu máquina local.
-2. Instala las dependencias necesarias ejecutando `pip install -r requirements.txt`.
-3. Configura tus credenciales de OpenWeatherMap y Twilio en el archivo `config.py`.
-4. Ejecuta el script `weather_alert.py` para iniciar el monitoreo del clima y recibir alertas.
+```sh
+python -m pip install requests twilio
+```
 
 ## Configuración
 
-Antes de ejecutar el script, asegúrate de configurar correctamente tus credenciales de OpenWeatherMap y Twilio en el archivo `config.py`.
+Define estas variables de entorno en tu terminal o gestor de secretos. No guardes claves ni números reales en el repositorio.
 
-```python
-# config.py
+- `OPENWEATHER_API_KEY` — clave de OpenWeather.
+- `LATITUDE` y `LONGITUDE` — coordenadas decimales de la ubicación.
+- `TWILIO_ACCOUNT_SID` y `TWILIO_AUTH_TOKEN` — credenciales de Twilio.
+- `TWILIO_WHATSAPP_FROM` y `WHATSAPP_TO` — números habilitados con formato `whatsapp:+<número E.164>`.
 
-# Credenciales de OpenWeatherMap
-OWM_API_KEY = 'TU_API_KEY_DE_OPENWEATHERMAP'
+## Uso
 
-# Credenciales de Twilio
-TWILIO_ACCOUNT_SID = 'TU_TWILIO_ACCOUNT_SID'
-TWILIO_AUTH_TOKEN = 'TU_TWILIO_AUTH_TOKEN'
+```sh
+python main.py --dry-run
+python main.py
+```
+
+La primera orden consulta el pronóstico sin enviar mensajes. La segunda puede enviar un mensaje si detecta condiciones adversas. Cada ejecución realiza una sola consulta.
+
+Consulta la [documentación de OpenWeather](https://openweathermap.org/api/one-call-3) y el [inicio rápido de WhatsApp con Twilio](https://www.twilio.com/docs/whatsapp/quickstart) para habilitar los servicios y conocer las restricciones de envío.
